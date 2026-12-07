@@ -6,6 +6,6 @@ namespace NnSpotty\Config;
 
 final class Release
 {
-    public const VERSION = '0.4.0';
-    public const CODENAME = 'Alpine A110 S';
+    public const VERSION = '0.4.1';
+    public const CODENAME = '911 GT3 RS';
 }

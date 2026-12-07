@@ -4,6 +4,8 @@ Alle noemenswaardige wijzigingen worden hier bijgehouden.
 
 ## [Unreleased]
 
+## [0.4.1] - 2026-12-07 - 911 GT3 RS
+
 ### Fixed
 - NZB's met de gebruikelijke 0.9-DTD worden veilig verwerkt voor downloads en downloadclients.
 

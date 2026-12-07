@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "652e301897aa07a8ad10480b3357c210",
+    "content-hash": "4622ef9e39bdb29112c34a60f1e2e039",
     "packages": [
         {
             "name": "rvdv/nntp",

@@ -17,11 +17,12 @@ Voorbeelden van geschikte stijl:
 - Alpine A110 S
 
 ## Actuele release
-- **Versie:** `0.4.0`
-- **Codenaam:** `Alpine A110 S`
-- **Status:** 0.x-feature-release met rijkere film-/seriedetails, gerelateerde titels en sneller Newznab-/overzichtzoeken op grote databases; nog geen 1.0-productierelease
+- **Versie:** `0.4.1`
+- **Codenaam:** `911 GT3 RS`
+- **Status:** 0.x-patchrelease met ondersteuning voor de gebruikelijke NZB 0.9-DTD; nog geen 1.0-productierelease
 
 ## Eerdere releases
+- `0.4.0` - Alpine A110 S
 - `0.3.0` - RX-7 Spirit R
 - `0.2.3` - Lancer Evo VI TME
 - `0.2.2` - Impreza 22B
