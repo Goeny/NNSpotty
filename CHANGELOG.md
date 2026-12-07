@@ -4,6 +4,9 @@ Alle noemenswaardige wijzigingen worden hier bijgehouden.
 
 ## [Unreleased]
 
+### Fixed
+- NZB's met de gebruikelijke 0.9-DTD worden veilig verwerkt voor downloads en downloadclients.
+
 ## [0.4.0] - 2026-11-05 - Alpine A110 S
 
 ### Documentation

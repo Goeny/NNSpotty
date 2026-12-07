@@ -43,12 +43,17 @@ $escaped = strtr($compressed, ["\0" => '=A', "\r" => '=B', "\n" => '=C', '=' => 
 check(SpotNzbService::decode(chunk_split($escaped, 16, "\r\n")) === $nzb, 'NZB binaire escaping en raw-DEFLATE worden in juiste volgorde gedecodeerd');
 $withDtd = str_replace('<nzb ', '<!DOCTYPE nzb PUBLIC "-//newzBin//DTD NZB 1.1//EN" "http://www.newzbin.com/DTD/nzb/nzb-1.1.dtd"><nzb ', $nzb);
 check(SpotNzbService::validate($withDtd) === $nzb, 'Conventionele NZB DTD wordt verwijderd zonder externe resource te laden');
+$withLegacyDtd = str_replace('1.1', '0.9', $withDtd);
+$compressedLegacy = gzdeflate($withLegacyDtd);
+$escapedLegacy = strtr($compressedLegacy, ["\0" => '=A', "\r" => '=B', "\n" => '=C', '=' => '=D']);
+check(SpotNzbService::decode(chunk_split($escapedLegacy, 16, "\r\n")) === $nzb, 'NZB 0.9 DTD wordt bij ophalen veilig verwijderd');
 $invalidNzbs = [
     '',
     '<nzb>',
     '<nzb/>',
     str_replace('<nzb ', '<!DOCTYPE nzb SYSTEM "file:///private"><nzb ', $nzb),
     str_replace('<nzb ', '<!DOCTYPE nzb [<!ENTITY x SYSTEM "https://example.invalid">]><nzb ', $nzb),
+    str_replace('><nzb ', ' [<!ENTITY x SYSTEM "file:///private">]><nzb ', $withLegacyDtd),
     str_replace('http://www.newzbin.com/DTD/2003/nzb', 'https://example.invalid/nzb', $nzb),
     str_replace(['<nzb xmlns=', '</nzb>'], ['<bad:nzb xmlns:bad=', '</bad:nzb>'], str_replace('http://www.newzbin.com/DTD/2003/nzb', 'https://example.invalid/nzb', $nzb)),
     str_replace('<segment ', '<segment xmlns="https://example.invalid/nzb" ', $nzb),

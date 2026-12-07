@@ -63,7 +63,7 @@ final class SpotNzbService
     public static function validate(string $data): string
     {
         // Strip only the conventional external declaration; never load its DTD.
-        $data = preg_replace('~<!DOCTYPE\s+nzb\s+PUBLIC\s+"-//newzBin//DTD NZB 1\.[01]//EN"\s+"https?://www\.newzbin\.com/DTD/nzb/nzb-1\.[01]\.dtd"\s*>~i', '', $data);
+        $data = preg_replace('~<!DOCTYPE\s+nzb\s+PUBLIC\s+"-//newzBin//DTD NZB (?:0\.9|1\.[01])//EN"\s+"https?://www\.newzbin\.com/DTD/nzb/nzb-(?:0\.9|1\.[01])\.dtd"\s*>~i', '', $data);
         if ($data === null) {
             throw new RuntimeException('NZB-declaratie kon niet worden verwerkt.');
         }
